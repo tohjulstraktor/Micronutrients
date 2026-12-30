@@ -259,7 +259,7 @@ function table(){if(!st.sel.length)return'<p>Choose at least one nutrient above.
  return`<table><thead><tr><th>Biomarker</th><th>Within-person CV</th><th>Between-person CV</th><th>Reliability of one sample</th><th>What it means for your aim</th><th>Sources</th></tr></thead>${st.sel.map(n=>`<tbody><tr class="gr"><td colspan="6">${esc(NM[n].name)} <span>${AIM[aim(n)]} estimate</span></td></tr>${Object.keys(D.M).filter(k=>D.M[k].n===n).map(k=>row(k,n)).join('')}</tbody>`).join('')}</table>`}
 const HF=['Tube','Light','Before freezing','Storage at −20 °C','Watch out for'];
 const LT={Y:'Protect from light','?':'Light: unknown'},FT={N:'Not at −20 °C',S:'−20 °C for a short time',Y:'−20 °C for a year','?':'−20 °C: unclear'};
-const gl=k=>`${GUIDE}#n-${D.M[k].n}--${k}`;
+const gl=k=>`https://tohjulstraktor.github.io/Micronutrients/micronutrients/#n-${D.M[k].n}--${k}`;
 function handling(){const op=new Set([...document.querySelectorAll('#han details[open]')].map(d=>d.dataset.k));
  return st.sel.length?st.sel.map(n=>`<h3>${esc(NM[n].name)}</h3>${Object.keys(D.M).filter(k=>D.M[k].n===n).map(k=>{const m=D.M[k];return`<details data-k="${k}"${op.has(k)?' open':''}><summary>${esc(m.name)}${LT[m.lc]?`<span class="tag${m.lc==='Y'?' no':''}">${LT[m.lc]}</span>`:''}${FT[m.fc]?`<span class="tag${m.fc==='N'?' no':''}">${FT[m.fc]}</span>`:''}</summary><dl>${m.h.map(([t,s],i)=>`<dt>${HF[i]}</dt><dd>${esc(t)}${s.length?refs(s):'<span class="rf">No source</span>'}</dd>`).join('')}</dl><p class="gl"><a href="${gl(k)}" target="_blank" rel="noopener">Cut-offs and evidence in the biomarker guide</a></p></details>`}).join('')}`).join(''):'<p>Choose at least one nutrient above.</p>'}
 // --- laboratories ---
